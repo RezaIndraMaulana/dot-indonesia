@@ -1,0 +1,73 @@
+<div class="row">
+    <div class="col-md-4">
+        <div class="card p-3 shadow-sm">
+            <h5>Tambah Artikel Baru</h5>
+            <% if (error) { %>
+                <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                    <%= error %>
+                    <button type="button" class="btn-close" data-bs-dismiss="anonymous" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+            <% } %>
+            <form action="/articles" method="POST">
+                <div class="mb-3">
+                    <label class="form-label">Judul Artikel</label>
+                    <input type="text" name="title" class="form-control" required>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Kategori</label>
+                    <select name="categoryId" class="form-select" required>
+                        <option value="">-- Pilih Kategori --</option>
+                        <% categories.forEach(cat => { %>
+                            <option value="<%= cat.id %>"><%= cat.name %></option>
+                        <% }) %>
+                    </select>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Konten</label>
+                    <textarea name="content" class="form-control" rows="4" required></textarea>
+                </div>
+                <button type="submit" class="btn btn-success w-100">Simpan</button>
+            </form>
+        </div>
+    </div>
+    <div class="col-md-8">
+        <div class="card p-3 shadow-sm">
+            <div class="d-flex justify-between align-items-center mb-3">
+                <h5>Daftar Artikel</h5>
+                <form action="/articles" method="GET" class="d-flex ms-auto">
+                    <input type="text" name="search" value="<%= search %>" class="form-control form-control-sm me-2" placeholder="Cari judul/konten...">
+                    <button type="submit" class="btn btn-primary btn-sm">Cari</button>
+                </form>
+            </div>
+            <table class="table table-striped">
+                <thead><tr><th>ID</th><th>Judul</th><th>Kategori</th><th>Aksi</th></tr></thead>
+                <tbody>
+                    <% articles.forEach(art => { %>
+                        <tr>
+                            <td><%= art.id %></td>
+                            <td><%= art.title %></td>
+                            <td><span class="badge bg-secondary"><%= art.category ? art.category.name : 'No Category' %></span></td>
+                            <td><a href="/articles/<%= art.id %>" class="btn btn-info btn-sm">Detail</a></td>
+                        </tr>
+                    <% }) %>
+                    <% if (articles.length === 0) { %>
+                        <tr>
+                            <td colspan="4" class="text-center text-muted py-4">
+                                Tidak ditemukan hasil dari "<strong><%= search %></strong>"
+                            </td>
+                        </tr>
+                    <% } else { %>
+                        <% articles.forEach(art => { %>
+                            <tr>
+                                <td><%= art.id %></td>
+                                <td><%= art.title %></td>
+                                <td><span class="badge bg-secondary"><%= art.category ? art.category.name : 'No Category' %></span></td>
+                                <td><a href="/articles/<%= art.id %>" class="btn btn-info btn-sm">Detail</a></td>
+                            </tr>
+                        <% }) %>
+                    <% } %>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

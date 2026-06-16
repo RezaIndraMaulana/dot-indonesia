@@ -1,0 +1,7 @@
+<div class="card shadow-sm p-4">
+    <span class="badge bg-primary style='width: fit-content;' mb-2"><%= article.category ? article.category.name : 'Tanpa Kategori' %></span>
+    <h3><%= article.title %></h3>
+    <hr>
+    <p style="white-space: pre-wrap;"><%= article.content %></p>
+    <a href="/articles" class="btn btn-secondary mt-3 col-md-2">Kembali</a>
+</div>
